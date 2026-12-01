@@ -1,0 +1,968 @@
+{
+  "configs": {
+    "A": {
+      "ports": [
+        18101,
+        18102
+      ]
+    },
+    "B": {
+      "ports": [
+        18111,
+        18112
+      ]
+    },
+    "C": {
+      "ports": [
+        18211,
+        18212
+      ]
+    },
+    "D": {
+      "ports": [
+        18201,
+        18202
+      ]
+    },
+    "D-local": {
+      "ports": [
+        18221,
+        18222
+      ]
+    },
+    "D-cache": {
+      "ports": [
+        18231
+      ]
+    }
+  },
+  "handshake_raw": {
+    "A": {
+      "direct_call_before_handshake": {
+        "status": 400,
+        "error": {
+          "code": -32600,
+          "message": "Bad Request: Missing session ID"
+        }
+      },
+      "initialize": {
+        "status": 200,
+        "session_header_present": true,
+        "negotiated": "2025-11-25"
+      },
+      "first_call_after_handshake": {
+        "status": 200,
+        "ok": true
+      },
+      "requests_before_first_success": 3,
+      "protocol_required_before_first_call": 2
+    },
+    "B": {
+      "direct_call_before_handshake": {
+        "status": 200,
+        "error": null
+      },
+      "initialize": {
+        "status": 200,
+        "session_header_present": false,
+        "negotiated": "2025-11-25"
+      },
+      "first_call_after_handshake": {
+        "status": 200,
+        "ok": true
+      },
+      "requests_before_first_success": 3,
+      "protocol_required_before_first_call": 2
+    },
+    "C": {
+      "direct_call_before_handshake": {
+        "status": 400,
+        "error": {
+          "code": -32600,
+          "message": "Bad Request: Missing session ID"
+        }
+      },
+      "initialize": {
+        "status": 200,
+        "session_header_present": true,
+        "negotiated": "2025-11-25"
+      },
+      "first_call_after_handshake": {
+        "status": 200,
+        "ok": true
+      },
+      "requests_before_first_success": 3,
+      "protocol_required_before_first_call": 2
+    },
+    "D": {
+      "direct_call_no_handshake": {
+        "status": 200,
+        "ok": true,
+        "session_header_present": false
+      },
+      "requests_before_first_success": 0,
+      "protocol_required_before_first_call": 0,
+      "server_discover": {
+        "status": 200,
+        "supported_versions": [
+          "2026-07-28"
+        ],
+        "result_type": "complete"
+      }
+    }
+  },
+  "scenario_status": {
+    "handshake_raw": {
+      "ok": true,
+      "seconds": 3.8
+    },
+    "handshake_sdk": {
+      "ok": true,
+      "seconds": 4.4
+    },
+    "agent_path": {
+      "ok": true,
+      "seconds": 30.4
+    },
+    "cross_instance": {
+      "ok": true,
+      "seconds": 4.0
+    },
+    "restart_survival": {
+      "ok": true,
+      "seconds": 2.2
+    },
+    "refund_flows": {
+      "ok": true,
+      "seconds": 75.6
+    },
+    "mrtr_flagship": {
+      "ok": true,
+      "seconds": 4.8
+    },
+    "caching": {
+      "ok": true,
+      "seconds": 6.1
+    },
+    "latency": {
+      "ok": true,
+      "seconds": 0.4
+    },
+    "gateway": {
+      "ok": true,
+      "seconds": 0.1
+    },
+    "mixed_version": {
+      "ok": true,
+      "seconds": 6.7
+    },
+    "probes": {
+      "ok": true,
+      "seconds": 0.1
+    }
+  },
+  "handshake_sdk": {
+    "A": {
+      "client": {
+        "client_sdk": "mcp 1.x",
+        "mode": "basic",
+        "negotiated_protocol": "2025-11-25",
+        "session_id_present": true,
+        "tools": [
+          "get_order_status",
+          "search_kb",
+          "request_refund"
+        ],
+        "call_result": {
+          "found": true,
+          "order_id": "A-1024",
+          "customer": "Priya Nair",
+          "item": "Wireless headphones",
+          "total": 340.0,
+          "status": "shipped",
+          "carrier": "UPS",
+          "tracking": "1Z-8842-1024",
+          "eta": "2026-12-03"
+        },
+        "elicitation_calls": []
+      },
+      "http_requests_total": 6,
+      "request_methods": [
+        "POST",
+        "POST",
+        "GET",
+        "POST",
+        "POST",
+        "DELETE"
+      ],
+      "statuses": [
+        200,
+        202,
+        200,
+        200,
+        200,
+        200
+      ]
+    },
+    "B": {
+      "client": {
+        "client_sdk": "mcp 1.x",
+        "mode": "basic",
+        "negotiated_protocol": "2025-11-25",
+        "session_id_present": false,
+        "tools": [
+          "get_order_status",
+          "search_kb",
+          "request_refund"
+        ],
+        "call_result": {
+          "found": true,
+          "order_id": "A-1024",
+          "customer": "Priya Nair",
+          "item": "Wireless headphones",
+          "total": 340.0,
+          "status": "shipped",
+          "carrier": "UPS",
+          "tracking": "1Z-8842-1024",
+          "eta": "2026-12-03"
+        },
+        "elicitation_calls": []
+      },
+      "http_requests_total": 4,
+      "request_methods": [
+        "POST",
+        "POST",
+        "POST",
+        "POST"
+      ],
+      "statuses": [
+        200,
+        202,
+        200,
+        200
+      ]
+    },
+    "C": {
+      "client": {
+        "client_sdk": "mcp 2.x",
+        "mode": "basic",
+        "connect_mode": "legacy",
+        "negotiated_protocol": "2025-11-25",
+        "tools": [
+          "get_order_status",
+          "search_kb",
+          "request_refund"
+        ],
+        "call_result": {
+          "found": true,
+          "order_id": "A-1024",
+          "customer": "Priya Nair",
+          "item": "Wireless headphones",
+          "total": 340.0,
+          "status": "shipped",
+          "carrier": "UPS",
+          "tracking": "1Z-8842-1024",
+          "eta": "2026-12-03"
+        },
+        "elicitation_calls": []
+      },
+      "http_requests_total": 6,
+      "request_methods": [
+        "POST",
+        "POST",
+        "GET",
+        "POST",
+        "POST",
+        "DELETE"
+      ],
+      "statuses": [
+        200,
+        202,
+        200,
+        200,
+        200,
+        200
+      ]
+    },
+    "D": {
+      "client": {
+        "client_sdk": "mcp 2.x",
+        "mode": "basic",
+        "connect_mode": "auto",
+        "negotiated_protocol": "2026-07-28",
+        "tools": [
+          "get_order_status",
+          "search_kb",
+          "request_refund"
+        ],
+        "call_result": {
+          "found": true,
+          "order_id": "A-1024",
+          "customer": "Priya Nair",
+          "item": "Wireless headphones",
+          "total": 340.0,
+          "status": "shipped",
+          "carrier": "UPS",
+          "tracking": "1Z-8842-1024",
+          "eta": "2026-12-03"
+        },
+        "elicitation_calls": []
+      },
+      "http_requests_total": 3,
+      "request_methods": [
+        "server/discover",
+        "tools/list",
+        "tools/call"
+      ],
+      "statuses": [
+        200,
+        200,
+        200
+      ]
+    }
+  },
+  "agent_path": {
+    "A": {
+      "http_requests_total": 7,
+      "answer": "Order A-1024 (Wireless headphones) is shipped; total $340.00, ETA 2026-12-03. Refund RF-0001 of $25.00 issued for A-1024 (5 business days to the original payment method). Refund RF-0002 of $320.00 issued for A-1024 (5 business days to the original payment method).",
+      "trace": [
+        "era=legacy url=http://127.0.0.1:40489/mcp",
+        "initialize -> 2025-11-25 negotiated; Mcp-Session-Id captured (635a085f...)",
+        "notifications/initialized sent",
+        "tools/list -> ['get_order_status', 'search_kb', 'request_refund']",
+        "tools/call get_order_status -> result on session 635a085f...",
+        "tools/call request_refund -> completed, no elicitation",
+        "tools/call request_refund -> server sent elicitation/create mid-call; demo user confirmed; call completed on the same request"
+      ]
+    },
+    "B": {
+      "http_requests_total": 7,
+      "answer": "Order A-1024 (Wireless headphones) is shipped; total $340.00, ETA 2026-12-03. Refund RF-0003 of $25.00 issued for A-1024 (5 business days to the original payment method). Refund for None not issued: tool result never delivered after elicitation.",
+      "trace": [
+        "era=legacy url=http://127.0.0.1:46205/mcp",
+        "initialize -> 2025-11-25 negotiated; no session id issued (stateless mode)",
+        "notifications/initialized sent",
+        "tools/list -> ['get_order_status', 'search_kb', 'request_refund']",
+        "tools/call get_order_status -> result on no session (stateless)",
+        "tools/call request_refund -> completed, no elicitation",
+        "tools/call request_refund -> server sent elicitation/create mid-call; demo user confirmed, but the call result was never delivered (the request stream closed) \u2014 measured stateless legacy behavior"
+      ]
+    },
+    "D": {
+      "http_requests_total": 5,
+      "answer": "Order A-1024 (Wireless headphones) is shipped; total $340.00, ETA 2026-12-03. Refund RF-0004 of $25.00 issued for A-1024 (5 business days to the original payment method). Refund RF-0005 of $320.00 issued for A-1024 (5 business days to the original payment method).",
+      "trace": [
+        "era=modern url=http://127.0.0.1:45301/mcp",
+        "tools/list -> ['get_order_status', 'search_kb', 'request_refund']",
+        "tools/call get_order_status -> result (no handshake, no session)",
+        "tools/call request_refund -> result (no handshake, no session)",
+        "tools/call request_refund -> resultType=input_required (requestState 391 chars); demo user confirmed; retrying the call with inputResponses",
+        "tools/call request_refund (retry) -> completed"
+      ]
+    }
+  },
+  "cross_instance": {
+    "A": {
+      "session_issued": true,
+      "cross_instance_call": {
+        "status": 404,
+        "ok": false,
+        "error": {
+          "code": -32600,
+          "message": "Session not found"
+        }
+      }
+    },
+    "B": {
+      "session_issued": false,
+      "cross_instance_call": {
+        "status": 200,
+        "ok": true,
+        "error": null
+      }
+    },
+    "C": {
+      "session_issued": true,
+      "cross_instance_call": {
+        "status": 404,
+        "ok": false,
+        "error": {
+          "code": -32600,
+          "message": "Session not found"
+        }
+      }
+    },
+    "D": {
+      "cross_instance_call": {
+        "status": 200,
+        "ok": true,
+        "carried_state": "none exists to carry"
+      }
+    }
+  },
+  "restart_survival": {
+    "A": {
+      "session_reuse_after_restart": {
+        "status": 404,
+        "ok": false,
+        "error": {
+          "code": -32600,
+          "message": "Session not found"
+        }
+      }
+    },
+    "C": {
+      "session_reuse_after_restart": {
+        "status": 404,
+        "ok": false,
+        "error": {
+          "code": -32600,
+          "message": "Session not found"
+        }
+      }
+    }
+  },
+  "refund_flows": {
+    "raw_standard_task": {
+      "A": {
+        "total_requests": 7,
+        "steps": {
+          "tools_listed": 3,
+          "status_ok": true,
+          "refund_25": {
+            "issued": true,
+            "refund_id": "RF-0006",
+            "intent_id": "legacy-0722278267344b4fb707d4249ec9700d",
+            "order_id": "A-1024",
+            "amount": 25.0,
+            "status": "issued",
+            "eta": "5 business days to the original payment method"
+          },
+          "refund_320": {
+            "elicitation_seen": true,
+            "elicitation_response_status": 202,
+            "final_missing": false,
+            "result": {
+              "issued": true,
+              "refund_id": "RF-0007",
+              "intent_id": "legacy-b169fd3681684a44bc3dcf6f4a7c7357",
+              "order_id": "A-1024",
+              "amount": 320.0,
+              "status": "issued",
+              "eta": "5 business days to the original payment method",
+              "confirmed_via": "elicitation"
+            },
+            "status": 200
+          }
+        }
+      },
+      "B": {
+        "total_requests": 7,
+        "steps": {
+          "tools_listed": 3,
+          "status_ok": true,
+          "refund_25": {
+            "issued": true,
+            "refund_id": "RF-0008",
+            "intent_id": "legacy-21259dca39be42e39309272a34dfe64d",
+            "order_id": "A-1024",
+            "amount": 25.0,
+            "status": "issued",
+            "eta": "5 business days to the original payment method"
+          },
+          "refund_320": {
+            "elicitation_seen": true,
+            "elicitation_response_status": 202,
+            "final_missing": true,
+            "result": null,
+            "status": 200
+          }
+        }
+      },
+      "C": {
+        "total_requests": 6,
+        "steps": {
+          "tools_listed": 3,
+          "status_ok": true,
+          "refund_25": {
+            "issued": true,
+            "refund_id": "RF-0009",
+            "intent_id": "modern-4b859f380a924e6f9f38b15c2828802f",
+            "order_id": "A-1024",
+            "amount": 25.0,
+            "status": "issued",
+            "eta": "5 business days to the original payment method"
+          },
+          "refund_320": {
+            "elicitation_seen": false,
+            "elicitation_response_status": null,
+            "final_missing": false,
+            "result": null,
+            "status": 200
+          }
+        }
+      },
+      "D": {
+        "total_requests": 5,
+        "steps": {
+          "tools_listed": 3,
+          "status_ok": true,
+          "refund_25": {
+            "issued": true,
+            "refund_id": "RF-0010",
+            "intent_id": "modern-611b421820394e9590336e0befcab68e",
+            "order_id": "A-1024",
+            "amount": 25.0,
+            "status": "issued",
+            "eta": "5 business days to the original payment method"
+          },
+          "refund_320": {
+            "input_required_rounds": 1,
+            "result": {
+              "issued": true,
+              "refund_id": "RF-0011",
+              "intent_id": "modern-985e6c066a4743dfa2a7790cd1a0a70f",
+              "order_id": "A-1024",
+              "amount": 320.0,
+              "status": "issued",
+              "eta": "5 business days to the original payment method",
+              "confirmed_via": "input_required"
+            }
+          }
+        }
+      }
+    },
+    "sdk_over_limit": {
+      "A": {
+        "client_sdk": "mcp 1.x",
+        "mode": "refund",
+        "negotiated_protocol": "2025-11-25",
+        "session_id_present": true,
+        "call_result": {
+          "issued": true,
+          "refund_id": "RF-0012",
+          "intent_id": "legacy-4e9cb16511e74584b9a03db809ce1471",
+          "order_id": "A-1024",
+          "amount": 320.0,
+          "status": "issued",
+          "eta": "5 business days to the original payment method",
+          "confirmed_via": "elicitation"
+        },
+        "is_error": false,
+        "elicitation_calls": [
+          {
+            "message": "Refund of $320.00 for order A-1024 exceeds the $50 auto-approval limit. Confirm this refund?"
+          }
+        ]
+      },
+      "B": {
+        "client_sdk": "mcp 1.x",
+        "mode": "refund",
+        "error": "TimeoutError: client flow did not complete within 40s",
+        "timed_out": true
+      },
+      "C": {
+        "client_sdk": "mcp 1.x",
+        "mode": "refund",
+        "error": "McpError: Handler returned an invalid result"
+      },
+      "C-modernclient-legacy": {
+        "client_sdk": "mcp 2.x",
+        "mode": "refund",
+        "error": "MCPError: Handler returned an invalid result"
+      },
+      "D": {
+        "client_sdk": "mcp 2.x",
+        "mode": "refund",
+        "connect_mode": "auto",
+        "negotiated_protocol": "2026-07-28",
+        "call_result": {
+          "issued": true,
+          "refund_id": "RF-0013",
+          "intent_id": "modern-1b5d1eb3e41e495492171d0557ae7cad",
+          "order_id": "A-1024",
+          "amount": 320.0,
+          "status": "issued",
+          "eta": "5 business days to the original payment method",
+          "confirmed_via": "input_required"
+        },
+        "is_error": false,
+        "elicitation_calls": [
+          {
+            "message": "Refund of $320.00 for order A-1024 exceeds the $50 auto-approval limit. Confirm this refund?"
+          }
+        ]
+      }
+    }
+  },
+  "mrtr_flagship": {
+    "shared_keys_cross_instance": {
+      "round1_result_type": "input_required",
+      "round2_status": 200,
+      "round2_result": {
+        "issued": true,
+        "refund_id": "RF-0014",
+        "intent_id": "modern-f9e743b634724ed2bb79b974d42a344f",
+        "order_id": "A-1024",
+        "amount": 320.0,
+        "status": "issued",
+        "eta": "5 business days to the original payment method",
+        "confirmed_via": "input_required"
+      },
+      "ledger_delta": 1
+    },
+    "replay_exact_continuation": {
+      "status": 200,
+      "duplicate_suppressed": true,
+      "same_refund_id": true,
+      "ledger_delta": 0
+    },
+    "replay_altered_amount": {
+      "status": 400,
+      "error": {
+        "code": -32602,
+        "message": "Invalid or expired requestState",
+        "data": {
+          "reason": "invalid_request_state"
+        }
+      },
+      "result": null
+    },
+    "user_declines": {
+      "status": 200,
+      "result": {
+        "issued": false,
+        "order_id": "A-1024",
+        "amount": 320.0,
+        "reason": "caller did not confirm in the input_required round trip"
+      },
+      "ledger_delta": 0
+    },
+    "hard_limit_600": {
+      "result_type": "complete",
+      "result": {
+        "issued": false,
+        "order_id": "A-1024",
+        "amount": 600.0,
+        "error": "amount $600.00 exceeds the hard refund limit of $500; refused regardless of confirmation"
+      }
+    },
+    "ephemeral_keys_cross_instance": {
+      "round2_status": 400,
+      "error": {
+        "code": -32602,
+        "message": "Invalid or expired requestState",
+        "data": {
+          "reason": "invalid_request_state"
+        }
+      },
+      "result": null
+    },
+    "ephemeral_keys_same_instance_control": {
+      "round2_status": 200,
+      "result": {
+        "issued": true,
+        "refund_id": "RF-0015",
+        "intent_id": "modern-6702f28fa5144a079a0ad9b8a5a54210",
+        "order_id": "A-1024",
+        "amount": 320.0,
+        "status": "issued",
+        "eta": "5 business days to the original payment method",
+        "confirmed_via": "input_required"
+      }
+    },
+    "tampered_state": {
+      "status": 400,
+      "error": {
+        "code": -32602,
+        "message": "Invalid or expired requestState",
+        "data": {
+          "reason": "invalid_request_state"
+        }
+      }
+    },
+    "shared_keys_restart_survival": {
+      "round2_status": 200,
+      "result": {
+        "issued": true,
+        "refund_id": "RF-0016",
+        "intent_id": "modern-7f4c6367a353402f902c555e9d994e4a",
+        "order_id": "A-1024",
+        "amount": 320.0,
+        "status": "issued",
+        "eta": "5 business days to the original payment method",
+        "confirmed_via": "input_required"
+      },
+      "error": null
+    }
+  },
+  "caching": {
+    "list_result_fields": {
+      "A": {
+        "ttlMs": null,
+        "cacheScope": null,
+        "result_keys": [
+          "tools"
+        ]
+      },
+      "B": {
+        "ttlMs": null,
+        "cacheScope": null,
+        "result_keys": [
+          "tools"
+        ]
+      },
+      "C": {
+        "ttlMs": null,
+        "cacheScope": null,
+        "result_keys": [
+          "tools"
+        ]
+      },
+      "D": {
+        "ttlMs": 300000,
+        "cacheScope": "public",
+        "result_keys": [
+          "_meta",
+          "cacheScope",
+          "resultType",
+          "tools",
+          "ttlMs"
+        ]
+      }
+    },
+    "client_long_ttl": {
+      "list_tools_calls": 3,
+      "http_requests_for_lists": 1,
+      "http_requests_total": 2,
+      "client": {
+        "client_sdk": "mcp 2.x",
+        "mode": "cache",
+        "connect_mode": "auto",
+        "negotiated_protocol": "2026-07-28",
+        "list_tools_counts": [
+          3,
+          3,
+          3
+        ],
+        "elicitation_calls": []
+      }
+    },
+    "client_short_ttl": {
+      "server_ttl_ms": 1500,
+      "list_tools_calls": 3,
+      "pause_seconds": 2,
+      "http_requests_for_lists": 2,
+      "client": {
+        "client_sdk": "mcp 2.x",
+        "mode": "cache",
+        "connect_mode": "auto",
+        "negotiated_protocol": "2026-07-28",
+        "list_tools_counts": [
+          3,
+          3,
+          3
+        ],
+        "elicitation_calls": []
+      }
+    }
+  },
+  "latency": {
+    "A": {
+      "runs": 25,
+      "p50_ms": 2.0,
+      "p95_ms": 2.73,
+      "mean_response_bytes": 376
+    },
+    "B": {
+      "runs": 25,
+      "p50_ms": 2.97,
+      "p95_ms": 3.56,
+      "mean_response_bytes": 376
+    },
+    "C": {
+      "runs": 25,
+      "p50_ms": 1.97,
+      "p95_ms": 2.22,
+      "mean_response_bytes": 376
+    },
+    "D": {
+      "runs": 25,
+      "p50_ms": 2.32,
+      "p95_ms": 3.0,
+      "mean_response_bytes": 460
+    }
+  },
+  "gateway": {
+    "routing": [
+      {
+        "method": "tools/list",
+        "name": null,
+        "upstream": "reader",
+        "status": 200
+      },
+      {
+        "method": "tools/call",
+        "name": "get_order_status",
+        "upstream": "reader",
+        "status": 200
+      },
+      {
+        "method": "tools/call",
+        "name": "search_kb",
+        "upstream": "reader",
+        "status": 200
+      },
+      {
+        "method": "tools/call",
+        "name": "request_refund",
+        "upstream": "tx",
+        "status": 200
+      }
+    ],
+    "method_mismatch": {
+      "status": 400,
+      "error": {
+        "code": -32020,
+        "message": "mcp-method header does not match the request body's method"
+      }
+    },
+    "name_mismatch": {
+      "status": 400,
+      "error": {
+        "code": -32020,
+        "message": "mcp-name header does not match the request body's 'name' parameter"
+      }
+    },
+    "missing_envelope": {
+      "status": 400,
+      "error": {
+        "code": -32602,
+        "message": "params._meta must be an object carrying the required 'io.modelcontextprotocol/protocolVersion' and 'io.modelcontextprotocol/clientCapabilities' envelope keys"
+      }
+    }
+  },
+  "mixed_version": {
+    "server": "mcp 2.3.0, one process (config C transport)",
+    "legacy_client_1x": {
+      "client_sdk": "mcp 1.x",
+      "mode": "basic",
+      "negotiated_protocol": "2025-11-25",
+      "session_id_present": true,
+      "tools": [
+        "get_order_status",
+        "search_kb",
+        "request_refund"
+      ],
+      "call_result": {
+        "found": true,
+        "order_id": "A-1024",
+        "customer": "Priya Nair",
+        "item": "Wireless headphones",
+        "total": 340.0,
+        "status": "shipped",
+        "carrier": "UPS",
+        "tracking": "1Z-8842-1024",
+        "eta": "2026-12-03"
+      },
+      "elicitation_calls": []
+    },
+    "modern_client_2x_auto": {
+      "client_sdk": "mcp 2.x",
+      "mode": "basic",
+      "connect_mode": "auto",
+      "negotiated_protocol": "2026-07-28",
+      "tools": [
+        "get_order_status",
+        "search_kb",
+        "request_refund"
+      ],
+      "call_result": {
+        "found": true,
+        "order_id": "A-1024",
+        "customer": "Priya Nair",
+        "item": "Wireless headphones",
+        "total": 340.0,
+        "status": "shipped",
+        "carrier": "UPS",
+        "tracking": "1Z-8842-1024",
+        "eta": "2026-12-03"
+      },
+      "elicitation_calls": []
+    },
+    "modern_client_2x_legacy_mode": {
+      "client_sdk": "mcp 2.x",
+      "mode": "basic",
+      "connect_mode": "legacy",
+      "negotiated_protocol": "2025-11-25",
+      "tools": [
+        "get_order_status",
+        "search_kb",
+        "request_refund"
+      ],
+      "call_result": {
+        "found": true,
+        "order_id": "A-1024",
+        "customer": "Priya Nair",
+        "item": "Wireless headphones",
+        "total": 340.0,
+        "status": "shipped",
+        "carrier": "UPS",
+        "tracking": "1Z-8842-1024",
+        "eta": "2026-12-03"
+      },
+      "elicitation_calls": []
+    },
+    "legacy_client_on_stateless_transport": {
+      "client_sdk": "mcp 1.x",
+      "mode": "basic",
+      "negotiated_protocol": "2025-11-25",
+      "session_id_present": false,
+      "tools": [
+        "get_order_status",
+        "search_kb",
+        "request_refund"
+      ],
+      "call_result": {
+        "found": true,
+        "order_id": "A-1024",
+        "customer": "Priya Nair",
+        "item": "Wireless headphones",
+        "total": 340.0,
+        "status": "shipped",
+        "carrier": "UPS",
+        "tracking": "1Z-8842-1024",
+        "eta": "2026-12-03"
+      },
+      "elicitation_calls": []
+    },
+    "business_results_identical": true
+  },
+  "probes": {
+    "legacy_ping_on_A": {
+      "status": 200,
+      "result": {},
+      "error": null
+    },
+    "modern_ping_on_D": {
+      "status": 404,
+      "error": {
+        "code": -32601,
+        "message": "Method not found",
+        "data": "ping"
+      }
+    },
+    "modern_tasks_list_on_D": {
+      "status": 404,
+      "error": {
+        "code": -32601,
+        "message": "Method not found",
+        "data": "tasks/list"
+      }
+    },
+    "subscriptions_listen_on_D": {
+      "status": 200,
+      "held_open_or_first_event": "event: message"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-2-vs-1"
+version = "0.1.0"
+description = "A measured, four-configuration comparison of MCP protocol revisions 2025-11-25 and 2026-07-28: the same tool server run on Python SDKs mcp 1.30.0 and 2.3.0, in stateful and stateless modes, with a harness that records handshake overhead, session behavior, cross-instance and restart survival, the input_required refund continuation, list-cache behavior, gateway routing headers, and mixed-version compatibility."
+requires-python = ">=3.11"
+dependencies = ["httpx", "pydantic"]
+
+[project.optional-dependencies]
+live = ["litellm"]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

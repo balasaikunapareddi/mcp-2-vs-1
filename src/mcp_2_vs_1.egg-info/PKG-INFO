@@ -1,0 +1,11 @@
+Metadata-Version: 2.4
+Name: mcp-2-vs-1
+Version: 0.1.0
+Summary: A measured, four-configuration comparison of MCP protocol revisions 2025-11-25 and 2026-07-28: the same tool server run on Python SDKs mcp 1.30.0 and 2.3.0, in stateful and stateless modes, with a harness that records handshake overhead, session behavior, cross-instance and restart survival, the input_required refund continuation, list-cache behavior, gateway routing headers, and mixed-version compatibility.
+Requires-Python: >=3.11
+Requires-Dist: httpx
+Requires-Dist: pydantic
+Provides-Extra: live
+Requires-Dist: litellm; extra == "live"
+Provides-Extra: test
+Requires-Dist: pytest; extra == "test"

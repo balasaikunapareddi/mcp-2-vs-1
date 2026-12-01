@@ -1,0 +1,8 @@
+httpx
+pydantic
+
+[live]
+litellm
+
+[test]
+pytest

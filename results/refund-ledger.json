@@ -1,0 +1,170 @@
+[
+  {
+    "refund_id": "RF-0001",
+    "intent_id": "legacy-d54c6f033a9d484bb4e9874386aa0af7",
+    "order_id": "A-1024",
+    "amount": 25.0,
+    "status": "issued",
+    "eta": "5 business days to the original payment method"
+  },
+  {
+    "refund_id": "RF-0002",
+    "intent_id": "legacy-38910ac1a42d4fd791036df2f5386996",
+    "order_id": "A-1024",
+    "amount": 320.0,
+    "status": "issued",
+    "eta": "5 business days to the original payment method"
+  },
+  {
+    "refund_id": "RF-0003",
+    "intent_id": "legacy-367327a5593748219394c6c34ecfcf87",
+    "order_id": "A-1024",
+    "amount": 25.0,
+    "status": "issued",
+    "eta": "5 business days to the original payment method"
+  },
+  {
+    "refund_id": "RF-0004",
+    "intent_id": "modern-6a489f9c14a2443280ae1d271bd5ecdf",
+    "order_id": "A-1024",
+    "amount": 25.0,
+    "status": "issued",
+    "eta": "5 business days to the original payment method"
+  },
+  {
+    "refund_id": "RF-0005",
+    "intent_id": "modern-b2f3e6f79eac45be850ba52649fe9691",
+    "order_id": "A-1024",
+    "amount": 320.0,
+    "status": "issued",
+    "eta": "5 business days to the original payment method"
+  },
+  {
+    "refund_id": "RF-0006",
+    "intent_id": "legacy-0722278267344b4fb707d4249ec9700d",
+    "order_id": "A-1024",
+    "amount": 25.0,
+    "status": "issued",
+    "eta": "5 business days to the original payment method"
+  },
+  {
+    "refund_id": "RF-0007",
+    "intent_id": "legacy-b169fd3681684a44bc3dcf6f4a7c7357",
+    "order_id": "A-1024",
+    "amount": 320.0,
+    "status": "issued",
+    "eta": "5 business days to the original payment method"
+  },
+  {
+    "refund_id": "RF-0008",
+    "intent_id": "legacy-21259dca39be42e39309272a34dfe64d",
+    "order_id": "A-1024",
+    "amount": 25.0,
+    "status": "issued",
+    "eta": "5 business days to the original payment method"
+  },
+  {
+    "refund_id": "RF-0009",
+    "intent_id": "modern-4b859f380a924e6f9f38b15c2828802f",
+    "order_id": "A-1024",
+    "amount": 25.0,
+    "status": "issued",
+    "eta": "5 business days to the original payment method"
+  },
+  {
+    "refund_id": "RF-0010",
+    "intent_id": "modern-611b421820394e9590336e0befcab68e",
+    "order_id": "A-1024",
+    "amount": 25.0,
+    "status": "issued",
+    "eta": "5 business days to the original payment method"
+  },
+  {
+    "refund_id": "RF-0011",
+    "intent_id": "modern-985e6c066a4743dfa2a7790cd1a0a70f",
+    "order_id": "A-1024",
+    "amount": 320.0,
+    "status": "issued",
+    "eta": "5 business days to the original payment method"
+  },
+  {
+    "refund_id": "RF-0012",
+    "intent_id": "legacy-4e9cb16511e74584b9a03db809ce1471",
+    "order_id": "A-1024",
+    "amount": 320.0,
+    "status": "issued",
+    "eta": "5 business days to the original payment method"
+  },
+  {
+    "refund_id": "RF-0013",
+    "intent_id": "modern-1b5d1eb3e41e495492171d0557ae7cad",
+    "order_id": "A-1024",
+    "amount": 320.0,
+    "status": "issued",
+    "eta": "5 business days to the original payment method"
+  },
+  {
+    "refund_id": "RF-0014",
+    "intent_id": "modern-f9e743b634724ed2bb79b974d42a344f",
+    "order_id": "A-1024",
+    "amount": 320.0,
+    "status": "issued",
+    "eta": "5 business days to the original payment method"
+  },
+  {
+    "refund_id": "RF-0015",
+    "intent_id": "modern-6702f28fa5144a079a0ad9b8a5a54210",
+    "order_id": "A-1024",
+    "amount": 320.0,
+    "status": "issued",
+    "eta": "5 business days to the original payment method"
+  },
+  {
+    "refund_id": "RF-0016",
+    "intent_id": "modern-7f4c6367a353402f902c555e9d994e4a",
+    "order_id": "A-1024",
+    "amount": 320.0,
+    "status": "issued",
+    "eta": "5 business days to the original payment method"
+  },
+  {
+    "refund_id": "RF-0017",
+    "intent_id": "modern-1214301b0d744319a9f46e4430b16d5c",
+    "order_id": "A-1024",
+    "amount": 25.0,
+    "status": "issued",
+    "eta": "5 business days to the original payment method"
+  },
+  {
+    "refund_id": "RF-0018",
+    "intent_id": "legacy-11eb4ef111fb48e88fdb0fe9eb85ccbf",
+    "order_id": "A-1024",
+    "amount": 25.0,
+    "status": "issued",
+    "eta": "5 business days to the original payment method"
+  },
+  {
+    "refund_id": "RF-0019",
+    "intent_id": "legacy-7c3389f527f84ed3ad75dde1d0fa0204",
+    "order_id": "A-1024",
+    "amount": 320.0,
+    "status": "issued",
+    "eta": "5 business days to the original payment method"
+  },
+  {
+    "refund_id": "RF-0020",
+    "intent_id": "modern-4a123b4eea54487582289c6c9835c10d",
+    "order_id": "A-1024",
+    "amount": 25.0,
+    "status": "issued",
+    "eta": "5 business days to the original payment method"
+  },
+  {
+    "refund_id": "RF-0021",
+    "intent_id": "modern-6f0083cb756b436894c009299ba60149",
+    "order_id": "A-1024",
+    "amount": 320.0,
+    "status": "issued",
+    "eta": "5 business days to the original payment method"
+  }
+]
